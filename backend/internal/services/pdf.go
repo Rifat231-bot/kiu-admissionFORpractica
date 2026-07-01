@@ -60,6 +60,27 @@ func (s *PDFService) GenerateApplicationPDF(app models.Application) ([]byte, err
 	row("Phone", app.User.Phone)
 	pdf.Ln(4)
 
+	section("Passport Data")
+	if app.PassportSeries != "" || app.PassportNumber != "" {
+		row("Passport", app.PassportSeries+" "+app.PassportNumber)
+	}
+	if app.PassportIssuedBy != "" {
+		row("Issued By", app.PassportIssuedBy)
+	}
+	if app.PassportIssuedDate != "" {
+		row("Issued Date", app.PassportIssuedDate)
+	}
+	if app.BirthDate != "" {
+		row("Birth Date", app.BirthDate)
+	}
+	if app.Birthplace != "" {
+		row("Birthplace", app.Birthplace)
+	}
+	if app.Citizenship != "" {
+		row("Citizenship", app.Citizenship)
+	}
+	pdf.Ln(4)
+
 	section("Application Details")
 	row("Submitted", app.CreatedAt.Format("02.01.2006 15:04"))
 	row("Faculty", app.Faculty)

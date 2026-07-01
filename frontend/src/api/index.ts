@@ -76,6 +76,9 @@ export interface Application {
   education_form: string; description: string;
   status: string; created_at: string; updated_at: string;
   documents: Document[]; status_history: StatusHistory[];
+  passport_series?: string; passport_number?: string;
+  passport_issued_by?: string; passport_issued_date?: string;
+  birth_date?: string; birthplace?: string; citizenship?: string;
 }
 
 export const STATUS_LABELS: Record<string, { label: string; color: string; bg: string }> = {

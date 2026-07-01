@@ -4,7 +4,7 @@ import { useDropzone } from 'react-dropzone';
 import { applicationsAPI, FACULTIES, PROGRAMS } from '../api';
 import Layout from '../components/Layout';
 import toast from 'react-hot-toast';
-import { Upload, X, FileText, Image } from 'lucide-react';
+import { Upload, X, FileText, Image, ChevronDown, ChevronUp } from 'lucide-react';
 import s from './NewApplicationPage.module.css';
 
 const MAX_SIZE = 5 * 1024 * 1024;
@@ -14,8 +14,11 @@ export default function NewApplicationPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
+  const [passportOpen, setPassportOpen] = useState(false);
   const [form, setForm] = useState({
     faculty: '', program: '', education_form: '', description: '',
+    passport_series: '', passport_number: '', passport_issued_by: '',
+    passport_issued_date: '', birth_date: '', birthplace: '', citizenship: '',
   });
 
   const onDrop = useCallback((accepted: File[], rejected: any[]) => {
@@ -68,7 +71,7 @@ export default function NewApplicationPage() {
           <h3 className={s.sectionTitle}>Выбор направления</h3>
           <div className={s.grid2}>
             <div className={s.field}>
-              <label>Факультет *</label>
+              <label>Факультет <span className={s.required}>*</span></label>
               <select required value={form.faculty}
                 onChange={e => setForm(f => ({...f, faculty: e.target.value, program: ''}))}>
                 <option value="">Выберите факультет</option>
@@ -76,7 +79,7 @@ export default function NewApplicationPage() {
               </select>
             </div>
             <div className={s.field}>
-              <label>Программа *</label>
+              <label>Программа <span className={s.required}>*</span></label>
               <select required value={form.program} disabled={!form.faculty}
                 onChange={e => setForm(f => ({...f, program: e.target.value}))}>
                 <option value="">Выберите программу</option>
@@ -85,18 +88,70 @@ export default function NewApplicationPage() {
             </div>
           </div>
           <div className={s.field}>
-            <label>Форма обучения *</label>
+            <label>Форма обучения <span className={s.required}>*</span></label>
             <div className={s.radioGroup}>
               {['Очная','Заочная','Очно-заочная'].map(form_ => (
-                <label key={form_} className={s.radioLabel}>
+                <label key={form_} className={`${s.radioLabel} ${form.education_form === form_ ? s.radioActive : ''}`}>
                   <input type="radio" name="education_form" value={form_}
                     checked={form.education_form === form_}
                     onChange={e => setForm(f => ({...f, education_form: e.target.value}))} />
+                  <span className={s.radioDot} />
                   {form_}
                 </label>
               ))}
             </div>
           </div>
+        </div>
+
+        <div className={s.section}>
+          <button type="button" onClick={() => setPassportOpen(!passportOpen)} className={s.collapseBtn}>
+            <h3 className={s.sectionTitle} style={{margin:0}}>Паспортные данные</h3>
+            {passportOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </button>
+          <p className={s.hint}>Заполните паспортные данные для идентификации личности</p>
+          {passportOpen && (
+            <div className={s.collapseContent}>
+              <div className={s.grid3}>
+                <div className={s.field}>
+                  <label>Серия паспорта</label>
+                  <input placeholder="AB" value={form.passport_series}
+                    onChange={e => setForm(f => ({...f, passport_series: e.target.value}))} />
+                </div>
+                <div className={s.field}>
+                  <label>Номер паспорта</label>
+                  <input placeholder="1234567" value={form.passport_number}
+                    onChange={e => setForm(f => ({...f, passport_number: e.target.value}))} />
+                </div>
+                <div className={s.field}>
+                  <label>Дата рождения</label>
+                  <input type="date" value={form.birth_date}
+                    onChange={e => setForm(f => ({...f, birth_date: e.target.value}))} />
+                </div>
+              </div>
+              <div className={s.field}>
+                <label>Кем выдан</label>
+                <input placeholder="ГУВД г. Бишкек" value={form.passport_issued_by}
+                  onChange={e => setForm(f => ({...f, passport_issued_by: e.target.value}))} />
+              </div>
+              <div className={s.grid3}>
+                <div className={s.field}>
+                  <label>Дата выдачи</label>
+                  <input type="date" value={form.passport_issued_date}
+                    onChange={e => setForm(f => ({...f, passport_issued_date: e.target.value}))} />
+                </div>
+                <div className={s.field}>
+                  <label>Место рождения</label>
+                  <input placeholder="г. Бишкек" value={form.birthplace}
+                    onChange={e => setForm(f => ({...f, birthplace: e.target.value}))} />
+                </div>
+                <div className={s.field}>
+                  <label>Гражданство</label>
+                  <input placeholder="Кыргызстан" value={form.citizenship}
+                    onChange={e => setForm(f => ({...f, citizenship: e.target.value}))} />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className={s.section}>
@@ -115,9 +170,9 @@ export default function NewApplicationPage() {
 
           <div {...getRootProps()} className={`${s.dropzone} ${isDragActive ? s.active : ''}`}>
             <input {...getInputProps()} />
-            <Upload size={32} color="#9ca3af" />
+            <div className={s.dropzoneIcon}><Upload size={32} /></div>
             <p>{isDragActive ? 'Отпустите файлы...' : 'Перетащите файлы или нажмите для выбора'}</p>
-            <span>Паспорт, аттестат, фото</span>
+            <span className={s.dropzoneHint}>Паспорт, аттестат, фото</span>
           </div>
 
           {files.length > 0 && (

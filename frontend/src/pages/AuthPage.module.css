@@ -17,18 +17,19 @@
 
 .brandBadge {
   display: inline-block;
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
   padding: 8px 18px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
   margin-bottom: 20px;
+  backdrop-filter: blur(4px);
 }
 
 .brandTitle {
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 14px;
@@ -36,8 +37,9 @@
 
 .brandSub {
   font-size: 16px;
-  color: rgba(255,255,255,0.65);
+  color: rgba(255,255,255,0.6);
   line-height: 1.6;
+  max-width: 420px;
 }
 
 .features {
@@ -47,13 +49,16 @@
 }
 
 .feature {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
   padding: 14px 18px;
   border-radius: 10px;
   font-size: 15px;
   color: rgba(255,255,255,0.85);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
 }
+.feature:hover { background: rgba(255,255,255,0.1); }
 
 .right {
   width: 480px;
@@ -67,7 +72,10 @@
 .card {
   width: 100%;
   max-width: 400px;
+  animation: fadeUp 0.4s ease;
 }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 .cardTitle {
   font-size: 26px;
@@ -82,7 +90,7 @@
   margin-bottom: 28px;
 }
 
-.form { display: flex; flex-direction: column; gap: 16px; }
+.form { display: flex; flex-direction: column; gap: 18px; }
 
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -95,36 +103,37 @@
 }
 
 .field input, .field select {
-  padding: 10px 14px;
+  padding: 11px 14px;
   border: 1.5px solid #e5e7eb;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 14px;
   color: #111827;
   background: white;
-  transition: border-color 0.15s;
+  transition: all 0.2s;
   outline: none;
 }
+.field input:hover, .field select:hover { border-color: #cbd5e1; }
 
 .field input:focus, .field select:focus {
   border-color: #1a3a6b;
-  box-shadow: 0 0 0 3px rgba(26,58,107,0.08);
+  box-shadow: 0 0 0 4px rgba(26,58,107,0.1);
 }
 
 .submitBtn {
   background: #1a3a6b;
   color: white;
   border: none;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 13px;
+  border-radius: 10px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: all 0.2s;
   margin-top: 4px;
 }
 
-.submitBtn:hover { background: #0f2657; }
-.submitBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.submitBtn:hover { background: #0f2657; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,58,107,0.3); }
+.submitBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .switchLink {
   text-align: center;
@@ -133,5 +142,5 @@
   color: #6b7280;
 }
 
-.switchLink a { color: #1a3a6b; font-weight: 600; text-decoration: none; }
+.switchLink a { color: #1a3a6b; font-weight: 600; }
 .switchLink a:hover { text-decoration: underline; }

@@ -31,6 +31,14 @@ type CreateApplicationRequest struct {
 	Program       string `form:"program" binding:"required"`
 	EducationForm string `form:"education_form" binding:"required"`
 	Description   string `form:"description"`
+
+	PassportSeries     string `form:"passport_series"`
+	PassportNumber     string `form:"passport_number"`
+	PassportIssuedBy   string `form:"passport_issued_by"`
+	PassportIssuedDate string `form:"passport_issued_date"`
+	BirthDate          string `form:"birth_date"`
+	Birthplace         string `form:"birthplace"`
+	Citizenship        string `form:"citizenship"`
 }
 
 func (h *ApplicationHandler) Create(c *gin.Context) {
@@ -49,6 +57,14 @@ func (h *ApplicationHandler) Create(c *gin.Context) {
 		EducationForm: req.EducationForm,
 		Description:   req.Description,
 		Status:        models.StatusNew,
+
+		PassportSeries:     req.PassportSeries,
+		PassportNumber:     req.PassportNumber,
+		PassportIssuedBy:   req.PassportIssuedBy,
+		PassportIssuedDate: req.PassportIssuedDate,
+		BirthDate:          req.BirthDate,
+		Birthplace:         req.Birthplace,
+		Citizenship:        req.Citizenship,
 	}
 
 	if err := h.db.Create(&app).Error; err != nil {

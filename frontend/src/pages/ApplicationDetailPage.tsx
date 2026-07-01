@@ -5,7 +5,7 @@ import Layout from '../components/Layout';
 import StatusBadge from '../components/StatusBadge';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { Download, ArrowLeft, FileText, Image, Clock } from 'lucide-react';
+import { Download, ArrowLeft, FileText, Image, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 import toast from 'react-hot-toast';
 import s from './ApplicationDetailPage.module.css';
 
@@ -14,6 +14,7 @@ export default function ApplicationDetailPage() {
   const navigate = useNavigate();
   const [app, setApp] = useState<Application | null>(null);
   const [loading, setLoading] = useState(true);
+  const [passportOpen, setPassportOpen] = useState(false);
 
   useEffect(() => {
     applicationsAPI.getById(Number(id))
@@ -36,6 +37,9 @@ export default function ApplicationDetailPage() {
   if (!app) return null;
 
   const formatSize = (b: number) => b < 1024*1024 ? `${(b/1024).toFixed(0)} КБ` : `${(b/1024/1024).toFixed(1)} МБ`;
+
+  const hasPassport = app.passport_series || app.passport_number || app.passport_issued_by ||
+    app.passport_issued_date || app.birth_date || app.birthplace || app.citizenship;
 
   return (
     <Layout title={`Заявление #${app.id}`}>
@@ -70,6 +74,41 @@ export default function ApplicationDetailPage() {
               </div>
             )}
           </div>
+
+          {hasPassport && (
+            <div className={s.card}>
+              <button type="button" onClick={() => setPassportOpen(!passportOpen)} className={s.collapseBtn}>
+                <h3>Паспортные данные</h3>
+                {passportOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              </button>
+              {passportOpen && (
+                <div className={s.collapseContent}>
+                  <div className={s.infoGrid}>
+                    {(app.passport_series || app.passport_number) && (
+                      <div className={s.infoItem}><span>Паспорт</span>
+                        <strong>{app.passport_series} {app.passport_number}</strong>
+                      </div>
+                    )}
+                    {app.birth_date && (
+                      <div className={s.infoItem}><span>Дата рождения</span><strong>{app.birth_date}</strong></div>
+                    )}
+                    {app.passport_issued_by && (
+                      <div className={s.infoItem}><span>Кем выдан</span><strong>{app.passport_issued_by}</strong></div>
+                    )}
+                    {app.passport_issued_date && (
+                      <div className={s.infoItem}><span>Дата выдачи</span><strong>{app.passport_issued_date}</strong></div>
+                    )}
+                    {app.birthplace && (
+                      <div className={s.infoItem}><span>Место рождения</span><strong>{app.birthplace}</strong></div>
+                    )}
+                    {app.citizenship && (
+                      <div className={s.infoItem}><span>Гражданство</span><strong>{app.citizenship}</strong></div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {app.documents && app.documents.length > 0 && (
             <div className={s.card}>

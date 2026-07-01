@@ -1,32 +1,35 @@
 .toolbar {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 24px; animation: fadeUp 0.3s ease;
 }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 .count { color: #6b7280; font-size: 14px; }
 
 .newBtn {
   display: inline-flex; align-items: center; gap: 8px;
   background: #1a3a6b; color: white;
-  padding: 10px 20px; border-radius: 8px;
+  padding: 11px 22px; border-radius: 10px;
   font-size: 14px; font-weight: 600; text-decoration: none;
-  transition: background 0.15s; border: none; cursor: pointer;
+  transition: all 0.2s; border: none; cursor: pointer;
 }
-.newBtn:hover { background: #0f2657; }
+.newBtn:hover { background: #0f2657; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,58,107,0.3); }
 
 .list { display: flex; flex-direction: column; gap: 16px; }
 
 .card {
-  background: white; border-radius: 12px;
+  background: white; border-radius: 14px;
   border: 1px solid #e5e7eb;
   overflow: hidden;
-  transition: box-shadow 0.15s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
-.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); transform: translateY(-2px); }
 
 .cardHeader {
   display: flex; justify-content: space-between; align-items: flex-start;
-  padding: 18px 20px; border-bottom: 1px solid #f3f4f6;
+  padding: 20px 24px; border-bottom: 1px solid #f3f4f6;
 }
 
 .appId { font-size: 16px; font-weight: 700; color: #111827; }
@@ -34,7 +37,7 @@
 
 .cardBody {
   display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 16px; padding: 16px 20px;
+  gap: 16px; padding: 16px 24px;
 }
 
 .info { display: flex; flex-direction: column; gap: 3px; }
@@ -42,13 +45,13 @@
 .info span:last-child { font-size: 14px; color: #111827; font-weight: 500; }
 
 .cardFooter {
-  display: flex; gap: 10px; padding: 14px 20px;
+  display: flex; gap: 10px; padding: 14px 24px;
   background: #fafafa; border-top: 1px solid #f3f4f6;
 }
 
 .viewBtn, .pdfBtn {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 16px; border-radius: 6px;
+  padding: 8px 16px; border-radius: 8px;
   font-size: 13px; font-weight: 600; cursor: pointer;
   text-decoration: none; border: none; transition: all 0.15s;
 }

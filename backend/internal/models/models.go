@@ -61,6 +61,14 @@ type Application struct {
 	Description   string            `json:"description"`
 	Status        ApplicationStatus `gorm:"default:'Новое'" json:"status"`
 
+	PassportSeries     string    `json:"passport_series"`
+	PassportNumber     string    `json:"passport_number"`
+	PassportIssuedBy   string    `json:"passport_issued_by"`
+	PassportIssuedDate string    `json:"passport_issued_date"`
+	BirthDate          string    `json:"birth_date"`
+	Birthplace         string    `json:"birthplace"`
+	Citizenship        string    `json:"citizenship"`
+
 	Documents     []Document      `json:"documents,omitempty"`
 	StatusHistory []StatusHistory `json:"status_history,omitempty"`
 }

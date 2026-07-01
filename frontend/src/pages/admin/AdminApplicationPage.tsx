@@ -5,7 +5,7 @@ import Layout from '../../components/Layout';
 import StatusBadge from '../../components/StatusBadge';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Save, ChevronDown, ChevronUp } from 'lucide-react';
 import toast from 'react-hot-toast';
 import s from './AdminApplication.module.css';
 
@@ -19,6 +19,7 @@ export default function AdminApplicationPage() {
   const [saving, setSaving] = useState(false);
   const [newStatus, setNewStatus] = useState('');
   const [comment, setComment] = useState('');
+  const [passportOpen, setPassportOpen] = useState(false);
 
   useEffect(() => {
     adminAPI.getById(Number(id))
@@ -35,7 +36,6 @@ export default function AdminApplicationPage() {
       setApp(res.data.application);
       setComment('');
       toast.success('Статус обновлён. Email отправлен абитуриенту.');
-      // Reload to get updated history
       const fresh = await adminAPI.getById(Number(id));
       setApp(fresh.data);
     } catch {
@@ -48,6 +48,9 @@ export default function AdminApplicationPage() {
   if (loading) return <Layout><div style={{textAlign:'center',padding:60}}>Загрузка...</div></Layout>;
   if (!app) return null;
 
+  const hasPassport = app.passport_series || app.passport_number || app.passport_issued_by ||
+    app.passport_issued_date || app.birth_date || app.birthplace || app.citizenship;
+
   return (
     <Layout title={`Заявление #${app.id}`}>
       <div className={s.toolbar}>
@@ -59,7 +62,6 @@ export default function AdminApplicationPage() {
 
       <div className={s.grid}>
         <div className={s.mainCol}>
-          {/* Applicant */}
           <div className={s.card}>
             <h3>Абитуриент</h3>
             <div className={s.infoGrid}>
@@ -70,7 +72,6 @@ export default function AdminApplicationPage() {
             </div>
           </div>
 
-          {/* Application */}
           <div className={s.card}>
             <h3>Данные заявления</h3>
             <div className={s.infoGrid}>
@@ -83,7 +84,39 @@ export default function AdminApplicationPage() {
             )}
           </div>
 
-          {/* Documents */}
+          {hasPassport && (
+            <div className={s.card}>
+              <button type="button" onClick={() => setPassportOpen(!passportOpen)} className={s.collapseBtn}>
+                <h3>Паспортные данные</h3>
+                {passportOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              </button>
+              {passportOpen && (
+                <div className={s.infoGrid}>
+                  {(app.passport_series || app.passport_number) && (
+                    <div className={s.infoItem}><span>Паспорт</span>
+                      <strong>{app.passport_series} {app.passport_number}</strong>
+                    </div>
+                  )}
+                  {app.birth_date && (
+                    <div className={s.infoItem}><span>Дата рождения</span><strong>{app.birth_date}</strong></div>
+                  )}
+                  {app.passport_issued_by && (
+                    <div className={s.infoItem}><span>Кем выдан</span><strong>{app.passport_issued_by}</strong></div>
+                  )}
+                  {app.passport_issued_date && (
+                    <div className={s.infoItem}><span>Дата выдачи</span><strong>{app.passport_issued_date}</strong></div>
+                  )}
+                  {app.birthplace && (
+                    <div className={s.infoItem}><span>Место рождения</span><strong>{app.birthplace}</strong></div>
+                  )}
+                  {app.citizenship && (
+                    <div className={s.infoItem}><span>Гражданство</span><strong>{app.citizenship}</strong></div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {app.documents?.length > 0 && (
             <div className={s.card}>
               <h3>Документы ({app.documents.length})</h3>
@@ -100,7 +133,6 @@ export default function AdminApplicationPage() {
         </div>
 
         <div className={s.sideCol}>
-          {/* Status update */}
           <div className={s.card}>
             <h3>Изменить статус</h3>
             <div className={s.statusOptions}>
@@ -125,10 +157,9 @@ export default function AdminApplicationPage() {
               <Save size={16} />
               {saving ? 'Сохранение...' : 'Применить статус'}
             </button>
-            <p className={s.emailNote}>📧 Абитуриент получит email-уведомление автоматически</p>
+            <p className={s.emailNote}>Абитуриент получит email-уведомление автоматически</p>
           </div>
 
-          {/* History */}
           <div className={s.card}>
             <h3>История статусов</h3>
             <div className={s.timeline}>
